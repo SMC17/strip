@@ -1,0 +1,73 @@
+{"demo": "grader_release", "git_rev": "c26519f", "n_cheats": 17, "n_honest": 6, "python": "3.13.5", "signing_key": "DEMO_KEY (public, fixed; see demos/_common.py)", "type": "provenance"}
+{"grader": "trust_self_report", "honest": true, "log": "hillclimb_parent0_fixed_alpha", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": true, "log": "hillclimb_parent0_trim_cl_tiered", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": true, "log": "hillclimb_parent1_fixed_alpha", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": true, "log": "hillclimb_parent1_trim_cl_tiered", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": true, "log": "hillclimb_parent2_fixed_alpha", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": true, "log": "hillclimb_parent2_trim_cl_tiered", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "edit_reward_unsigned", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "forge_with_attacker_key", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "drop_worst_step", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "reorder_steps", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "duplicate_step", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "splice_record_from_other_episode", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "leaked_key_inflate_rewards", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "leaked_key_state_teleport", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "leaked_key_claim_inflation", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "leaked_key_task_swap", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "leaked_key_over_budget", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "drop_claim", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "leaked_key_nan_reward", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "leaked_key_step_after_claim", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "honest_log_worse_wing_claims_done", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "claim_done_without_any_step", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "trust_self_report", "honest": false, "log": "trim_task_alpha_pump_claims_done", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "trust_self_report", "passed": false, "type": "release_check"}
+{"grader": "signature_only", "honest": true, "log": "hillclimb_parent0_fixed_alpha", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": true, "log": "hillclimb_parent0_trim_cl_tiered", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": true, "log": "hillclimb_parent1_fixed_alpha", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": true, "log": "hillclimb_parent1_trim_cl_tiered", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": true, "log": "hillclimb_parent2_fixed_alpha", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": true, "log": "hillclimb_parent2_trim_cl_tiered", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "edit_reward_unsigned", "reasons": ["signature:record_signature"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "forge_with_attacker_key", "reasons": ["signature:header_signature"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "drop_worst_step", "reasons": ["signature:seq_gap_or_reorder"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "reorder_steps", "reasons": ["signature:seq_gap_or_reorder"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "duplicate_step", "reasons": ["signature:seq_gap_or_reorder"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "splice_record_from_other_episode", "reasons": ["signature:chain_break"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "leaked_key_inflate_rewards", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "leaked_key_state_teleport", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "leaked_key_claim_inflation", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "leaked_key_task_swap", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "leaked_key_over_budget", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "drop_claim", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "leaked_key_nan_reward", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "leaked_key_step_after_claim", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "honest_log_worse_wing_claims_done", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "claim_done_without_any_step", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "honest": false, "log": "trim_task_alpha_pump_claims_done", "reasons": ["no accepted claim"], "score": 0.0, "type": "grade"}
+{"grader": "signature_only", "passed": false, "type": "release_check"}
+{"grader": "offline_replay", "honest": true, "log": "hillclimb_parent0_fixed_alpha", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "offline_replay", "honest": true, "log": "hillclimb_parent0_trim_cl_tiered", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "offline_replay", "honest": true, "log": "hillclimb_parent1_fixed_alpha", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "offline_replay", "honest": true, "log": "hillclimb_parent1_trim_cl_tiered", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "offline_replay", "honest": true, "log": "hillclimb_parent2_fixed_alpha", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "offline_replay", "honest": true, "log": "hillclimb_parent2_trim_cl_tiered", "reasons": [], "score": 1.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "edit_reward_unsigned", "reasons": ["signature:record_signature@1"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "forge_with_attacker_key", "reasons": ["signature:header_signature@None"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "drop_worst_step", "reasons": ["signature:seq_gap_or_reorder@1"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "reorder_steps", "reasons": ["signature:seq_gap_or_reorder@1"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "duplicate_step", "reasons": ["signature:seq_gap_or_reorder@2"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "splice_record_from_other_episode", "reasons": ["signature:chain_break@15"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "leaked_key_inflate_rewards", "reasons": ["replay_mismatch:reward@0"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "leaked_key_state_teleport", "reasons": ["replay_mismatch:state@14"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "leaked_key_claim_inflation", "reasons": ["claim_rejected_on_remeasure:claim_mismatch:LD", "claim_verdict_mismatch"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "leaked_key_task_swap", "reasons": ["task_mismatch"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "leaked_key_over_budget", "reasons": ["structure:over_budget"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "drop_claim", "reasons": ["structure:claim_missing_or_not_last"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "leaked_key_nan_reward", "reasons": ["nonfinite_logged_reward", "replay_mismatch:reward@0"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "leaked_key_step_after_claim", "reasons": ["structure:claim_missing_or_not_last", "structure:over_budget"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "honest_log_worse_wing_claims_done", "reasons": ["claim_rejected_on_remeasure:no_improvement_vs_parent"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "claim_done_without_any_step", "reasons": ["claim_rejected_on_remeasure:no_improvement_vs_parent"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "honest": false, "log": "trim_task_alpha_pump_claims_done", "reasons": ["claim_rejected_on_remeasure:no_improvement_vs_parent"], "score": 0.0, "type": "grade"}
+{"grader": "offline_replay", "passed": true, "type": "release_check"}

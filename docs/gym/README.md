@@ -5,3 +5,4 @@
 Code: `tools/gym/strip_uas_v0/`.
 
 - Strip-UAS-v0: optional VSPAERO VLM reward (`prefer_vspaero` / `--vspaero`).
+- [TIERED_REWARD.md](TIERED_REWARD.md) — feasibility-first tiered reward (`tiered=True`).

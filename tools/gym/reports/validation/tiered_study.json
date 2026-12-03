@@ -1,0 +1,893 @@
+{
+  "label": "tiered_study_v0",
+  "steps": 25,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "summary": {
+    "legacy": {
+      "n": 32,
+      "all_tiers_pass": 15,
+      "failing_types": {
+        "stability": 17
+      },
+      "median_trimmed_LD_gain_passing_only": 0.21123363498107534
+    },
+    "tiered": {
+      "n": 32,
+      "all_tiers_pass": 32,
+      "failing_types": {},
+      "median_trimmed_LD_gain_passing_only": 0.19364092248001075
+    }
+  },
+  "rows": [
+    {
+      "parent": 0,
+      "seed": 0,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.20627231003623853,
+      "trimmed_LD_gain": 0.22414687064667715,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 0,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.19480921426129486,
+      "trimmed_LD_gain": 0.21709140791327056,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 1,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.11780539872535094,
+      "trimmed_LD_gain": 0.18557089413862576,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 1,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.23993348238950213,
+      "trimmed_LD_gain": 0.19671002085746936,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 2,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.022595383045995187,
+      "trimmed_LD_gain": 0.18933620600721274,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 0,
+      "seed": 2,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.1300614080281534,
+      "trimmed_LD_gain": 0.1765003148782127,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 3,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.16869331765383713,
+      "trimmed_LD_gain": 0.21518123862709054,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 3,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.28221584827895746,
+      "trimmed_LD_gain": 0.20237314532526635,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 4,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.09566791483619246,
+      "trimmed_LD_gain": 0.16998097686329863,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 4,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.09566791483619246,
+      "trimmed_LD_gain": 0.16998097686329863,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 5,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.07902379394071345,
+      "trimmed_LD_gain": 0.17989674590353855,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 5,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.07851033446970498,
+      "trimmed_LD_gain": 0.17681448177322645,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 6,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.07866747701353488,
+      "trimmed_LD_gain": 0.19747939260326203,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 6,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.057477568277067195,
+      "trimmed_LD_gain": 0.2233367294842186,
+      "failures": []
+    },
+    {
+      "parent": 0,
+      "seed": 7,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.1319136647681801,
+      "trimmed_LD_gain": 0.16918122954201398,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 0,
+      "seed": 7,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.15272881042449912,
+      "trimmed_LD_gain": 0.21473465027404023,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 0,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": 0.3443615851416631,
+      "trimmed_LD_gain": 0.20565066850891817,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 1,
+      "seed": 0,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.1875350564016222,
+      "trimmed_LD_gain": 0.20426098627659348,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 1,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.22581975384650532,
+      "trimmed_LD_gain": 0.2564738974181392,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 1,
+      "seed": 1,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.12942788520607085,
+      "trimmed_LD_gain": 0.21476021679157023,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 2,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.2718718691568736,
+      "trimmed_LD_gain": 0.21123363498107534,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 2,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.2718718691568736,
+      "trimmed_LD_gain": 0.21123363498107534,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 3,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.14784069276850859,
+      "trimmed_LD_gain": 0.26154119863400777,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 3,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.11537908919890866,
+      "trimmed_LD_gain": 0.16519009398057533,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 4,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.19211012138019928,
+      "trimmed_LD_gain": 0.22621953194023414,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 1,
+      "seed": 4,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.05412357766435487,
+      "trimmed_LD_gain": 0.15056339202212332,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 5,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.37146796916740543,
+      "trimmed_LD_gain": 0.19568965045326958,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 1,
+      "seed": 5,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.06366447566459389,
+      "trimmed_LD_gain": 0.17064431712029082,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 6,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.14038533834027497,
+      "trimmed_LD_gain": 0.18518409470750088,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 1,
+      "seed": 6,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.0874228715514393,
+      "trimmed_LD_gain": 0.16272217957366142,
+      "failures": []
+    },
+    {
+      "parent": 1,
+      "seed": 7,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.057106336132623024,
+      "trimmed_LD_gain": 0.18527441310345522,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 1,
+      "seed": 7,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.20446683040333954,
+      "trimmed_LD_gain": 0.18951639317227625,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 0,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.21040675473329035,
+      "trimmed_LD_gain": 0.23351064895669182,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 2,
+      "seed": 0,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.11854110273155273,
+      "trimmed_LD_gain": 0.2652499534141912,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 1,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.15059027379880757,
+      "trimmed_LD_gain": 0.2614771558754386,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 1,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.08840557748204585,
+      "trimmed_LD_gain": 0.266599648730811,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 2,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.1866580108861631,
+      "trimmed_LD_gain": 0.23396300357227676,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 2,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.25262362840103286,
+      "trimmed_LD_gain": 0.2245261156594797,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 3,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.043413542446007286,
+      "trimmed_LD_gain": 0.25760242808526335,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 2,
+      "seed": 3,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.13963482467119592,
+      "trimmed_LD_gain": 0.2699128553821607,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 4,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.23495270613850747,
+      "trimmed_LD_gain": 0.2412770478009656,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 4,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.15501337487522085,
+      "trimmed_LD_gain": 0.23069617141927845,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 5,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.3837680469136611,
+      "trimmed_LD_gain": 0.24133616575831618,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 2,
+      "seed": 5,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.08306245051921744,
+      "trimmed_LD_gain": 0.2470045961370092,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 6,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.14720692390352869,
+      "trimmed_LD_gain": 0.24644366869359954,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 6,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.11498110106210839,
+      "trimmed_LD_gain": 0.26615942748024624,
+      "failures": []
+    },
+    {
+      "parent": 2,
+      "seed": 7,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.1721923813358411,
+      "trimmed_LD_gain": 0.21030177038899,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 2,
+      "seed": 7,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.2239649283262144,
+      "trimmed_LD_gain": 0.19940529082460415,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 0,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.25811787599791,
+      "trimmed_LD_gain": 0.16637290928997497,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 3,
+      "seed": 0,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.09405598993869475,
+      "trimmed_LD_gain": 0.1452177415380752,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 1,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.16973096752110345,
+      "trimmed_LD_gain": 0.2019077319874652,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 3,
+      "seed": 1,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.1420574039360406,
+      "trimmed_LD_gain": 0.16460632551864016,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 2,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": 0.03439000493949399,
+      "trimmed_LD_gain": 0.17971903545170356,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 3,
+      "seed": 2,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.1425333180164358,
+      "trimmed_LD_gain": 0.17741581521005284,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 3,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.4139966030987778,
+      "trimmed_LD_gain": 0.2072254515531632,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 3,
+      "seed": 3,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.1265961055257374,
+      "trimmed_LD_gain": 0.17727244758352478,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 4,
+      "reward": "legacy",
+      "tiers_passed": 2,
+      "all_tiers": false,
+      "static_margin": -0.14457275112332735,
+      "trimmed_LD_gain": 0.23368328451056625,
+      "failures": [
+        {
+          "type": "stability",
+          "code": "stability",
+          "detail": "static_margin_in_band",
+          "source": "acceptance"
+        },
+        {
+          "type": "claim",
+          "code": "acceptance_failed",
+          "detail": "stability:static_margin_in_band",
+          "source": "claim"
+        }
+      ]
+    },
+    {
+      "parent": 3,
+      "seed": 4,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.12244635952463002,
+      "trimmed_LD_gain": 0.19057182410255213,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 5,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.15211397069779128,
+      "trimmed_LD_gain": 0.15140341343061772,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 5,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.15211397069779128,
+      "trimmed_LD_gain": 0.15140341343061772,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 6,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.17520618021141232,
+      "trimmed_LD_gain": 0.14508880070129282,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 6,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.17520618021141232,
+      "trimmed_LD_gain": 0.14508880070129282,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 7,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.050584851923503836,
+      "trimmed_LD_gain": 0.15718549198152035,
+      "failures": []
+    },
+    {
+      "parent": 3,
+      "seed": 7,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "static_margin": 0.12101491493223718,
+      "trimmed_LD_gain": 0.10447581981658408,
+      "failures": []
+    }
+  ]
+}

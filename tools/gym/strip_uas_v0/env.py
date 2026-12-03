@@ -17,6 +17,7 @@ from .provenance import (
     seeds_record,
 )
 from .failures_strip import classify_pack
+from .tiered import tiered_reward
 from .wing import WingState, evaluate_l0
 
 try:
@@ -88,7 +89,14 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
         mission: Any = None,
         airframe: Any = None,
         reward_mode: str = "fixed_alpha",
+        tiered: bool = False,
     ) -> None:
+        # tiered=True: feasibility-first reward (tiered.py) — valid number, L0 constraints,
+        # static-margin band (turns the stability gate on), capacity (spar depth + battery volume),
+        # aero envelope / trim, then quality (the reward mode's own reward) squashed into (0, 1).
+        self.tiered = tiered
+        if tiered:
+            stability_gate = True
         # reward_mode: "fixed_alpha" (L/D at the wing's own alpha — legacy; alpha is a design
         # variable, so search can buy L/D by raising alpha), "trim_cl" (cruise L/D with the wing
         # trimmed to CL_req = W/(qS) — alpha is solved, not chosen; see trim.py), or "mission"
@@ -186,7 +194,40 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
             self._cheap_parent_cache = cached
         return cached[1]
 
+    def _tier_progress(self, w: WingState, stab: dict[str, Any] | None) -> dict[str, float]:
+        """Progress inside a failing tier for the tiered reward (fraction of the floor reached)."""
+        from .stability import SM_BAND_CONVENTION
+        from .structure import spar_check, volume_check
+
+        out: dict[str, float] = {}
+        if stab is not None and stab.get("static_margin") is not None:
+            sm, (lo, hi) = float(stab["static_margin"]), SM_BAND_CONVENTION
+            gap = max(lo - sm, sm - hi, 0.0)
+            out["stability"] = max(0.0, 1.0 - gap / 0.25)
+        try:
+            need = max(spar_check(w).tc_required, volume_check(w).tc_required)
+            out["capacity"] = w.tc / need if need > 0 else 1.0
+        except (ValueError, ZeroDivisionError):
+            pass
+        return out
+
     def candidate_reward(self, w: WingState) -> tuple[float, dict[str, Any]]:
+        if self.tiered:
+            return self._tiered_candidate(w)
+        return self._legacy_candidate(w)
+
+    def _tiered_candidate(self, w: WingState) -> tuple[float, dict[str, Any]]:
+        cp = self._cheap_parent()
+        a = estimate_aero(w, prefer_neuralfoil=self.prefer_neuralfoil, prefer_vspaero=False)
+        acc, stab = self._gate(w, accept_aero(a, parent_fidelity=cp.fidelity, wing=w).to_dict())
+        q, _ = self._legacy_candidate(w)
+        pack: dict[str, Any] = {"monitor": {"allow": True}, "aero": a.to_dict(), "acceptance": acc}
+        if self.mission is not None and acc["passed"] and q == -1.0:
+            pack["mission"] = {"accepted": False, "points": [{"credited": False, "name": "mission"}]}
+        fl = classify_pack(pack)
+        return tiered_reward(fl, q if not fl else None, progress=self._tier_progress(w, stab))["reward"], acc
+
+    def _legacy_candidate(self, w: WingState) -> tuple[float, dict[str, Any]]:
         """Score an already-monitored proposal for look-ahead search.
 
         Uses the cheap fidelity (NeuralFoil / analytic; VSPAERO per candidate is
@@ -301,6 +342,9 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
                 seeds=dict(self.seeds),
             )
             pack["failures"] = [f.to_dict() for f in classify_pack(pack)]
+            if self.tiered:
+                pack["tiered"] = tiered_reward(pack["failures"], None, progress=self._tier_progress(decision.projected or self.state, None))
+                reward = pack["reward"] = pack["tiered"]["reward"]
             self.evidence_packs.append(pack)
             if self.evidence_dir:
                 from pathlib import Path
@@ -348,6 +392,10 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
         if mission_info is not None:
             pack["mission"] = mission_info
         pack["failures"] = [f.to_dict() for f in classify_pack(pack)]
+        if self.tiered:
+            pack["tiered"] = tiered_reward(pack["failures"], reward if not pack["failures"] else None,
+                                           progress=self._tier_progress(self.state, stab))
+            reward = pack["reward"] = pack["tiered"]["reward"]
         self.evidence_packs.append(pack)
         if self.evidence_dir:
             from pathlib import Path

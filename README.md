@@ -1,5 +1,11 @@
 # Strip
 
+**[Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/SMC17/strip/issues) · [Public roadmap](https://github.com/users/SMC17/projects/16)**
+
+[![Verify](https://github.com/SMC17/strip/actions/workflows/verify.yml/badge.svg)](https://github.com/SMC17/strip/actions/workflows/verify.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Zig: 0.16](https://img.shields.io/badge/Zig-0.16-orange.svg)](https://ziglang.org/)
+
 **Trust and evidence OS** for computational aerospace engineering — in Zig.
 
 Strip starts with one invariant: a numerical result is incomplete unless it
@@ -26,7 +32,12 @@ See [docs/CATEGORY.md](docs/CATEGORY.md) for the category thesis and [ROADMAP-1.
 - CLI surfaces for atmosphere, UAS range, assurance, platform inventory,
 - validation coverage, coupled fidelity demo, verification gates, evidence compiler, and campaigns
 
+## Quickstart
+
 ```sh
+# Requires Zig 0.16.0
+git clone https://github.com/SMC17/strip.git
+cd strip
 zig build verify
 zig build
 ./zig-out/bin/strip atmosphere 1000 preliminary_design
@@ -43,15 +54,10 @@ zig build
 ./zig-out/bin/strip-promote-replay-baseline
 ```
 
-CI installs `jsbsim==1.3.1` in a venv, sets `JSBSIM_CMD=tools/jsbsim_cmd.sh`, and runs verification-gates v3
-(atmosphere + F-16 fixed-wing + shared-model coefficients + OpenVSP export + campaign calibration
-+ flight tier ladder). Replay baselines are recorded on `ubuntu-24.04-arm` and `macos-latest`
-(native aarch64 and Rosetta x86_64-macos); `replay-baseline-collect` merges them and asserts
-`pending_count: 0` in `fixtures/validation/replay/rk4-cross-target.json`.
-
-The `openvsp-real-export` job installs OpenVSP 3.42.0 on `ubuntu-24.04`, runs under xvfb, and
-requires `export_backend: openvsp_cmd` with structural mesh conformance (not analytic digest pin).
-Local/dev without `OPENSP_CMD` still passes Gate 2c via `analytic_stl_exporter`.
+Verification gates v3 cover atmosphere, F-16 fixed-wing, shared-model coefficients, OpenVSP export,
+campaign calibration, and the flight tier ladder. Local runs without `OPENSP_CMD` pass Gate 2c
+via `analytic_stl_exporter`, and `replay-baseline-collect` merges cross-target replay baselines
+in `fixtures/validation/replay/rk4-cross-target.json`.
 
 ### Verification gates v3 — honest limits
 
@@ -120,3 +126,7 @@ evidence links without claiming that checklist completion equals approval.
 - [NTSB — Who We Are and What We Do](https://www.ntsb.gov/pages/default.aspx)
 
 Current proof and limitations are recorded in [VALIDATION.md](VALIDATION.md).
+
+## License
+
+[Apache-2.0](LICENSE).

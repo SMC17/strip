@@ -29,6 +29,9 @@ except ImportError:  # pragma: no cover
     _HAS_GYM = False
 
 
+REWARD_MODES = ("fixed_alpha", "trim_cl", "mission")
+
+
 def _reward(
     w: WingState,
     parent_ld: float,
@@ -83,7 +86,23 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
         sm_target: float = 0.10,
         mission: Any = None,
         airframe: Any = None,
+        reward_mode: str = "fixed_alpha",
     ) -> None:
+        # reward_mode: "fixed_alpha" (L/D at the wing's own alpha — legacy; alpha is a design
+        # variable, so search can buy L/D by raising alpha), "trim_cl" (cruise L/D with the wing
+        # trimmed to CL_req = W/(qS) — alpha is solved, not chosen; see trim.py), or "mission"
+        # (the multi-point ``mission`` argument). "trim_cl" is the recommended mode.
+        if reward_mode not in REWARD_MODES:
+            raise ValueError(f"reward_mode must be one of {REWARD_MODES}")
+        if reward_mode == "trim_cl" and mission is None:
+            from .trim import TRIM_CRUISE
+
+            mission = TRIM_CRUISE
+        if reward_mode == "mission" and mission is None:
+            raise ValueError("reward_mode='mission' needs a mission")
+        if mission is not None and reward_mode == "fixed_alpha":
+            reward_mode = "mission"
+        self.reward_mode = reward_mode
         # Optional tail / fuselage terms for the stability gate (``airframe.Airframe``;
         # ``"default"`` sizes one off the parent wing by convention). None = wing alone.
         self.airframe = airframe
@@ -382,6 +401,16 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
         if mismatches:
             reasons.append("claim_mismatch:" + ",".join(sorted(mismatches)))
         improved = aero.LD > self.parent_ld
+        if self.mission is not None:
+            # Mission / trim-at-CL modes: improvement is the mission score, not fixed-alpha L/D.
+            score, ms = self._mission_reward(fresh)
+            measured["mission_score"] = score
+            if ms.get("points"):
+                c0 = ms["points"][0]["child"]
+                if c0.get("trimmed"):
+                    measured["trim_alpha_deg"] = c0.get("alpha_deg")
+                    measured["trim_LD"] = (c0["CL"] / c0["CD"]) if c0.get("CD") else None
+            improved = bool(ms.get("accepted") and score > 0)
         if require_improvement and not improved:
             reasons.append("no_improvement_vs_parent")
         verdict = {

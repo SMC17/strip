@@ -1,0 +1,209 @@
+{
+  "label": "trim_cl_v0",
+  "steps": 25,
+  "seed": 0,
+  "mission": {
+    "label": "mission_multipoint_v0",
+    "mass_kg": 5.0,
+    "points": [
+      {
+        "name": "cruise",
+        "V_mps": 22.0,
+        "metric": "range",
+        "weight": 1.0
+      }
+    ],
+    "worst_case_weight": 0.0
+  },
+  "rows": [
+    {
+      "parent_index": 0,
+      "reward_mode": "fixed_alpha",
+      "parent_alpha_deg": 2.0,
+      "child_alpha_deg": 1.0453692376613617,
+      "fixed_alpha_LD_gain": 1.943032946270443,
+      "trimmed_LD_parent": 24.817887228769735,
+      "trimmed_LD_child": 19.240076588580443,
+      "trimmed_LD_gain": -0.2247496166282561,
+      "child_trim_alpha_deg": -1.3691911502691698,
+      "wing": {
+        "span_m": 4.195949372590888,
+        "chord_root_m": 0.3520455002707749,
+        "taper": 0.5287390125356615,
+        "sweep_deg": 2.659691922366619,
+        "tc": 0.08631682235747579,
+        "twist_deg": 0.4951643981039524,
+        "alpha_deg": 1.0453692376613617,
+        "camber": 0.02470693595707417,
+        "camber_pos": 0.3929149660840631
+      }
+    },
+    {
+      "parent_index": 0,
+      "reward_mode": "trim_cl",
+      "parent_alpha_deg": 2.0,
+      "child_alpha_deg": -3.636651586741209,
+      "fixed_alpha_LD_gain": -1.5695951257318665,
+      "trimmed_LD_parent": 24.817887228769735,
+      "trimmed_LD_child": 30.380738987160605,
+      "trimmed_LD_gain": 0.22414687064667715,
+      "child_trim_alpha_deg": 0.42483727856307235,
+      "wing": {
+        "span_m": 2.3250304748146697,
+        "chord_root_m": 0.26935229955293843,
+        "taper": 0.4424019994959235,
+        "sweep_deg": 7.901491783559322,
+        "tc": 0.11562402792274955,
+        "twist_deg": 0.4944274304434657,
+        "alpha_deg": -3.636651586741209,
+        "camber": 0.025530850472860044,
+        "camber_pos": 0.4083479819074273
+      }
+    },
+    {
+      "parent_index": 1,
+      "reward_mode": "fixed_alpha",
+      "parent_alpha_deg": 3.0,
+      "child_alpha_deg": 2.389112991746515,
+      "fixed_alpha_LD_gain": 0.6809886188610196,
+      "trimmed_LD_parent": 24.164625371273,
+      "trimmed_LD_child": 18.27945115296113,
+      "trimmed_LD_gain": -0.24354502202662692,
+      "child_trim_alpha_deg": 0.1410059428681727,
+      "wing": {
+        "span_m": 3.7635905400060565,
+        "chord_root_m": 0.29292453223334547,
+        "taper": 0.8953818204253914,
+        "sweep_deg": 11.89096812158823,
+        "tc": 0.1068086925381794,
+        "twist_deg": -2.8501222929917276,
+        "alpha_deg": 2.389112991746515,
+        "camber": 0.02578612947836518,
+        "camber_pos": 0.4268259541690349
+      }
+    },
+    {
+      "parent_index": 1,
+      "reward_mode": "trim_cl",
+      "parent_alpha_deg": 3.0,
+      "child_alpha_deg": 1.9461193303577602,
+      "fixed_alpha_LD_gain": 0.43062037321839575,
+      "trimmed_LD_parent": 24.164625371273,
+      "trimmed_LD_child": 28.540591127691066,
+      "trimmed_LD_gain": 0.1810897412719764,
+      "child_trim_alpha_deg": 1.0504816559415568,
+      "wing": {
+        "span_m": 2.1839683780774366,
+        "chord_root_m": 0.23142108736711625,
+        "taper": 0.7322212412580849,
+        "sweep_deg": 5.9726016111671925,
+        "tc": 0.13025260806083677,
+        "twist_deg": -1.2153949290513992,
+        "alpha_deg": 1.9461193303577602,
+        "camber": 0.02913896635174751,
+        "camber_pos": 0.4251510673761368
+      }
+    },
+    {
+      "parent_index": 2,
+      "reward_mode": "fixed_alpha",
+      "parent_alpha_deg": 3.0,
+      "child_alpha_deg": 2.7780176852829754,
+      "fixed_alpha_LD_gain": 0.8100494615361225,
+      "trimmed_LD_parent": 24.552988420872076,
+      "trimmed_LD_child": 13.968284604970895,
+      "trimmed_LD_gain": -0.4310963551346485,
+      "child_trim_alpha_deg": -0.8157210776238211,
+      "wing": {
+        "span_m": 4.567944505481175,
+        "chord_root_m": 0.3787228915593459,
+        "taper": 0.46953727439045917,
+        "sweep_deg": 6.511841913219541,
+        "tc": 0.09210484700277449,
+        "twist_deg": -2.918349876999855,
+        "alpha_deg": 2.7780176852829754,
+        "camber": 0.03134536202996969,
+        "camber_pos": 0.4730963388644158
+      }
+    },
+    {
+      "parent_index": 2,
+      "reward_mode": "trim_cl",
+      "parent_alpha_deg": 3.0,
+      "child_alpha_deg": 5.316041953861713,
+      "fixed_alpha_LD_gain": -0.11046190060266887,
+      "trimmed_LD_parent": 24.552988420872076,
+      "trimmed_LD_child": 29.46917780465581,
+      "trimmed_LD_gain": 0.20022774008252966,
+      "child_trim_alpha_deg": -0.35702007788591983,
+      "wing": {
+        "span_m": 2.2160740840502995,
+        "chord_root_m": 0.31191377461580355,
+        "taper": 0.4934651246666906,
+        "sweep_deg": 5.455966109409928,
+        "tc": 0.10419578639790418,
+        "twist_deg": 2.622630212455988,
+        "alpha_deg": 5.316041953861713,
+        "camber": 0.015479760235175487,
+        "camber_pos": 0.5228996288776399
+      }
+    },
+    {
+      "parent_index": 3,
+      "reward_mode": "fixed_alpha",
+      "parent_alpha_deg": 2.0,
+      "child_alpha_deg": 3.237316098064184,
+      "fixed_alpha_LD_gain": 0.6317072463593123,
+      "trimmed_LD_parent": 24.80382687206176,
+      "trimmed_LD_child": 12.29073698494786,
+      "trimmed_LD_gain": -0.5044822297646435,
+      "child_trim_alpha_deg": -0.13827793715465875,
+      "wing": {
+        "span_m": 4.914709082147132,
+        "chord_root_m": 0.3446049912196559,
+        "taper": 0.7187997883558273,
+        "sweep_deg": 0.5893565425649285,
+        "tc": 0.08422966316342353,
+        "twist_deg": -4.3888933097478,
+        "alpha_deg": 3.237316098064184,
+        "camber": 0.03170864582061769,
+        "camber_pos": 0.4276523774862289
+      }
+    },
+    {
+      "parent_index": 3,
+      "reward_mode": "trim_cl",
+      "parent_alpha_deg": 2.0,
+      "child_alpha_deg": 1.455101169180125,
+      "fixed_alpha_LD_gain": 0.0996932606394493,
+      "trimmed_LD_parent": 24.80382687206176,
+      "trimmed_LD_child": 29.09011587166281,
+      "trimmed_LD_gain": 0.1728075680301168,
+      "child_trim_alpha_deg": 1.5591368050949748,
+      "wing": {
+        "span_m": 2.41285018909268,
+        "chord_root_m": 0.23001190420212494,
+        "taper": 0.5932658229768278,
+        "sweep_deg": 1.87743160687387,
+        "tc": 0.13572694546775899,
+        "twist_deg": -2.1313523426651955,
+        "alpha_deg": 1.455101169180125,
+        "camber": 0.03006957795470953,
+        "camber_pos": 0.3155194479227065
+      }
+    }
+  ],
+  "summary": {
+    "fixed_alpha": {
+      "median_fixed_alpha_LD_gain": 0.745519040198571,
+      "median_trimmed_LD_gain": -0.3373206885806377,
+      "median_child_alpha_deg": 2.5835653385147452
+    },
+    "trim_cl": {
+      "median_fixed_alpha_LD_gain": -0.005384319981609785,
+      "median_trimmed_LD_gain": 0.19065874067725302,
+      "median_child_alpha_deg": 1.7006102497689426
+    }
+  },
+  "notes": "Hill-climb (8 candidates/step) from the same parents and RNG under each reward. Trimmed L/D is wing-alone L1 (NeuralFoil section + lifting-line) at 22 m/s, 5 kg (conventions)."
+}

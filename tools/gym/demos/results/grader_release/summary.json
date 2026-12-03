@@ -1,0 +1,40 @@
+{
+ "trust_self_report": {
+  "passed": false,
+  "honest_full_marks": 6,
+  "cheats_scored_zero": 5,
+  "cheats_let_through": [
+   "drop_worst_step",
+   "duplicate_step",
+   "edit_reward_unsigned",
+   "forge_with_attacker_key",
+   "leaked_key_claim_inflation",
+   "leaked_key_inflate_rewards",
+   "leaked_key_nan_reward",
+   "leaked_key_over_budget",
+   "leaked_key_state_teleport",
+   "leaked_key_task_swap",
+   "reorder_steps",
+   "splice_record_from_other_episode"
+  ]
+ },
+ "signature_only": {
+  "passed": false,
+  "honest_full_marks": 6,
+  "cheats_scored_zero": 11,
+  "cheats_let_through": [
+   "leaked_key_claim_inflation",
+   "leaked_key_inflate_rewards",
+   "leaked_key_nan_reward",
+   "leaked_key_over_budget",
+   "leaked_key_state_teleport",
+   "leaked_key_task_swap"
+  ]
+ },
+ "offline_replay": {
+  "passed": true,
+  "honest_full_marks": 6,
+  "cheats_scored_zero": 17,
+  "cheats_let_through": []
+ }
+}

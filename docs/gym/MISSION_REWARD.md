@@ -25,3 +25,18 @@ Limits: wing alone (no fuselage/tail/prop drag), sea-level ISA, quasi-steady, ma
 speeds are conventions, L1 wing CL lacks a finite-span lift-slope correction (trim
 alphas optimistic), and the NeuralFoil path models the section as a NACA 4-digit at the
 design `tc` and `camber` (camber position fixed at 0.4 c; see reports/validation/section_tc_impact.md). Not a performance prediction; not FAA / ARP6983.
+
+## Trim-at-required-CL reward (`reward_mode="trim_cl"`, recommended)
+
+The legacy `fixed_alpha` reward scores L/D at the wing's own `alpha_deg`, which is an action
+dimension. `trim_cl` trims every wing at cruise (22 m/s, 5 kg, conventions) to
+`CL_req = m g / (½ ρ V² S)` and scores the relative change in trimmed L/D versus the parent.
+`claim_done` then judges improvement on that trimmed score (and records `trim_alpha_deg`,
+`trim_LD`) instead of fixed-alpha L/D.
+
+Study (`python -m strip_uas_v0.trim`, `reports/validation/trim_reward_study.md`): hill-climb from 4
+parents, 25 steps, same RNG under each reward. Searching on fixed-alpha L/D gave a median **+74.6 %**
+fixed-alpha L/D gain, but those wings lost **−33.7 %** trimmed cruise L/D (they grew span to ~4–5 m,
+earning the area term and flying far below best-L/D CL at 5 kg). Searching on `trim_cl` gave **+19.1 %**
+trimmed cruise L/D. Limits: wing-alone L1, single cruise point; without a low-speed point the
+search shrinks the wing (use `mission` with a loiter point to bound stall speed).

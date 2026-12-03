@@ -8,7 +8,7 @@ from typing import Any, Mapping
 from .failures import Rule, TypedFailure, typed
 
 RULES: tuple[Rule, ...] = (
-    (r"^stability:", "stability"),
+    (r"^stability\b", "stability"),
     (r"tc_below_spar_depth_floor|wing_volume_below_battery_floor", "capacity"),
     (r"(?i)mesh|degen|\bstl|vsp3_export", "mesh"),
     (r"(?i)diverg|not_converged|run_error|nonzero_exit", "divergence"),

@@ -12,6 +12,7 @@ import pytest
 
 SHARED_SHA256 = {
     "failures.py": "b97f8daafa37c7b0083acf3cfc8d83f2734c5091c27aa203b5c00422ea717adb",
+    "tiered.py": "7d384863906ca592ed0b91c716fcaeec83e621e1b3b7de62ea4cd342efcc18e9",
 }
 PKG = Path(__file__).resolve().parents[1] / "strip_uas_v0"
 SIBLING_PKG = Path("tools/gym/yard_sea_v0")

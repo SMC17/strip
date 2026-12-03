@@ -61,3 +61,14 @@ python -m strip_uas_v0 run-search --vspaero --parents 2 --steps 3 --out out/gall
 
 Dual sea+air coupled vehicle · CREATE binaries · cert artifacts · learning in ops ·
 claiming FAA Part 23/25/107 approval or ARP6983 ML assurance cases.
+
+## Battery-volume floor (L0)
+
+`structure.volume_check` adds an internal-volume floor to L0: the wing must house a battery of
+`ceil(0.30 × 5 kg / 48.5 g) = 31` Panasonic NCR18650B cells (datasheet maxima 48.5 g, Ø18.5 × 65.3 mm,
+each cell taking its bounding box) in a bay between 0.15c and 0.60c over the inboard 80 % of the span;
+a station only counts where the bay height (spar-depth efficiency × NACA 4-digit thickness at the bay
+ends) is at least one cell diameter. Battery mass fraction, bay limits and packing are **conventions**,
+not a structural or certification check. On a 4096-point Sobol sample the floor removes 4.4 % of
+spar-feasible wings (small, thin wings; `reports/validation/volume_floor_impact.md`). The L0 metric
+`tc_required_volume` and violation `wing_volume_below_battery_floor` are recorded in evidence.

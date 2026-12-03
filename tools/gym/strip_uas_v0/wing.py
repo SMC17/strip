@@ -158,7 +158,7 @@ def evaluate_l0(w: WingState) -> L0Report:
     if w.sweep_deg > 25.0 and ar > 12.0:
         vios.append("geometry_model_outside_envelope")
     # Spar-depth floor (structure.py: published loads/material, labelled cap conventions)
-    tc_req = float("nan")
+    tc_req = tc_req_vol = float("nan")
     if w.span_m > 0 and w.chord_root_m > 0:
         from .structure import spar_check
 
@@ -166,6 +166,12 @@ def evaluate_l0(w: WingState) -> L0Report:
         tc_req = sc.tc_required
         if not sc.feasible:
             vios.append(f"tc_below_spar_depth_floor:{w.tc:.3f}<{tc_req:.3f}")
+        from .structure import volume_check
+
+        vc = volume_check(w)
+        tc_req_vol = vc.tc_required
+        if not vc.feasible:
+            vios.append(f"wing_volume_below_battery_floor:{w.tc:.3f}<{tc_req_vol:.3f}")
     metrics = {
         "aspect_ratio": ar,
         "taper": w.taper,
@@ -177,5 +183,6 @@ def evaluate_l0(w: WingState) -> L0Report:
         "mac_m": w.mac_m(),
         "alpha_deg": w.alpha_deg,
         "tc_required_spar": tc_req,
+        "tc_required_volume": tc_req_vol,
     }
     return L0Report(feasible=len(vios) == 0, violations=vios, metrics=metrics)

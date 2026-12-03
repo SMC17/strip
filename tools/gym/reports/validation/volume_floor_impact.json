@@ -1,0 +1,13 @@
+{
+  "label": "volume_floor_impact_v0",
+  "n_sampled": 4096,
+  "sobol_seed": 0,
+  "n_aspect_ratio_ok": 2396,
+  "n_spar_ok": 2340,
+  "n_spar_and_volume_ok": 2237,
+  "share_removed_by_volume_floor": 0.04401709401709402,
+  "median_span_removed_m": 1.7199705976992847,
+  "median_area_removed_m2": 0.29832020928303143,
+  "median_area_kept_m2": 2.974272374491147,
+  "notes": "Convention-based floor (30% battery mass fraction, 0.15-0.60c bay, 80% span); removes small/thin wings that cannot house the pack. Not a structural or certification check."
+}

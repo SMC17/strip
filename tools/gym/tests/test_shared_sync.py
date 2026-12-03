@@ -14,6 +14,7 @@ SHARED_SHA256 = {
     "failures.py": "b97f8daafa37c7b0083acf3cfc8d83f2734c5091c27aa203b5c00422ea717adb",
     "grading.py": "d677dd62bc84c729dc98b7dfab7f83e8102a829afea8b48ea72ea8ec7cb98301",
     "signed_log.py": "e7c7db90975dafa31f3ace44f828074ca39b7cfd7c2742163f2b23a00f50ea0d",
+    "surrogate_eval.py": "52de6501de7f5ae5f39c9164067ea7cfcce260ac83edd2cb63f14397a70dc2ec",
     "tiered.py": "7d384863906ca592ed0b91c716fcaeec83e621e1b3b7de62ea4cd342efcc18e9",
 }
 PKG = Path(__file__).resolve().parents[1] / "strip_uas_v0"

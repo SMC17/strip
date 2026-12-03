@@ -16,6 +16,7 @@ from .provenance import (
     export_episode_log,
     seeds_record,
 )
+from .failures_strip import classify_pack
 from .wing import WingState, evaluate_l0
 
 try:
@@ -299,12 +300,13 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
                 optimizer=self.optimizer.to_dict(),
                 seeds=dict(self.seeds),
             )
+            pack["failures"] = [f.to_dict() for f in classify_pack(pack)]
             self.evidence_packs.append(pack)
             if self.evidence_dir:
                 from pathlib import Path
 
                 write_evidence(pack, Path(self.evidence_dir))
-            info = {"monitor": decision.to_dict(), "rejected": True}
+            info = {"monitor": decision.to_dict(), "rejected": True, "failures": pack["failures"]}
             return self._obs(), reward, terminated, truncated, info
 
         self.state = decision.projected
@@ -343,12 +345,16 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
             optimizer=self.optimizer.to_dict(),
             seeds=dict(self.seeds),
         )
+        if mission_info is not None:
+            pack["mission"] = mission_info
+        pack["failures"] = [f.to_dict() for f in classify_pack(pack)]
         self.evidence_packs.append(pack)
         if self.evidence_dir:
             from pathlib import Path
 
             write_evidence(pack, Path(self.evidence_dir))
         info = {
+            "failures": pack["failures"],
             "CL": aero.CL,
             "CD": aero.CD,
             "LD": aero.LD,
@@ -434,6 +440,7 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
             "seeds": dict(self.seeds),
             "notes": "Measure-then-claim verdict from fresh re-evaluation; not FAA / ARP6983.",
         }
+        verdict["failures"] = [f.to_dict() for f in classify_pack(verdict)]
         self.evidence_packs.append(verdict)
         self.last_claim = verdict
         return verdict

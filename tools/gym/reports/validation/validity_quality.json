@@ -1,0 +1,115 @@
+{
+  "label": "validity_quality_v0",
+  "steps": 20,
+  "n_parents": 4,
+  "runs": {
+    "random/fixed_alpha": {
+      "schema": "shared.failures.v1",
+      "validity": {
+        "n": 160,
+        "n_valid": 156,
+        "rate": 0.975,
+        "wilson95": [
+          0.9374891497798977,
+          0.990236165402571
+        ],
+        "rows_with_failure_type": {
+          "capacity": 4
+        },
+        "first_failure_type": {
+          "capacity": 4
+        },
+        "no_number_rate": 0.0
+      },
+      "quality_valid_only": {
+        "n": 156,
+        "higher_is_better": true,
+        "mean": 0.05748569959402422,
+        "median": 0.01734104463294834,
+        "p10": -0.5832937131645726,
+        "p90": 0.8218699871557055,
+        "best": 1.0963511525029115
+      },
+      "notes": "Validity and quality are reported separately; invalid rows never enter quality."
+    },
+    "hillclimb/fixed_alpha": {
+      "schema": "shared.failures.v1",
+      "validity": {
+        "n": 160,
+        "n_valid": 160,
+        "rate": 1.0,
+        "wilson95": [
+          0.9765529633499672,
+          1.0
+        ],
+        "rows_with_failure_type": {},
+        "first_failure_type": {},
+        "no_number_rate": 0.0
+      },
+      "quality_valid_only": {
+        "n": 160,
+        "higher_is_better": true,
+        "mean": 0.6752228402097785,
+        "median": 0.4902121343936561,
+        "p10": 0.18649586067320584,
+        "p90": 1.5496969785559427,
+        "best": 1.8143863575627557
+      },
+      "notes": "Validity and quality are reported separately; invalid rows never enter quality."
+    },
+    "random/trim_cl": {
+      "schema": "shared.failures.v1",
+      "validity": {
+        "n": 160,
+        "n_valid": 156,
+        "rate": 0.975,
+        "wilson95": [
+          0.9374891497798977,
+          0.990236165402571
+        ],
+        "rows_with_failure_type": {
+          "capacity": 4
+        },
+        "first_failure_type": {
+          "capacity": 4
+        },
+        "no_number_rate": 0.0
+      },
+      "quality_valid_only": {
+        "n": 156,
+        "higher_is_better": true,
+        "mean": -0.022033666974332303,
+        "median": -0.015365841168981605,
+        "p10": -0.11122888222234015,
+        "p90": 0.0536303726276475,
+        "best": 0.12810477327458134
+      },
+      "notes": "Validity and quality are reported separately; invalid rows never enter quality."
+    },
+    "hillclimb/trim_cl": {
+      "schema": "shared.failures.v1",
+      "validity": {
+        "n": 160,
+        "n_valid": 160,
+        "rate": 1.0,
+        "wilson95": [
+          0.9765529633499672,
+          1.0
+        ],
+        "rows_with_failure_type": {},
+        "first_failure_type": {},
+        "no_number_rate": 0.0
+      },
+      "quality_valid_only": {
+        "n": 160,
+        "higher_is_better": true,
+        "mean": 0.1474372494132213,
+        "median": 0.15937731058877444,
+        "p10": 0.07358892327279726,
+        "p90": 0.19937022287810535,
+        "best": 0.22116940008117722
+      },
+      "notes": "Validity and quality are reported separately; invalid rows never enter quality."
+    }
+  }
+}

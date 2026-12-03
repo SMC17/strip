@@ -1,4 +1,4 @@
-"""Spar-depth floor: minimum t/c for the root bending moment (published bases + labelled conventions).
+"""Spar-depth floor and battery-volume floor: minimum t/c for the root bending moment (published bases + labelled conventions).
 
 Load (published values, applied to a small UAS *by convention*):
 * limit load factor n = 3.8 — 14 CFR 23.337(a)(1) normal category (pre-Amendment 64; the formula
@@ -24,6 +24,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from typing import Any
+
+import numpy as np
 
 from .wing import WingState
 
@@ -64,3 +66,75 @@ def spar_check(w: WingState, mass_kg: float = MASS_KG, material: str = "sitka_sp
     h_req = math.sqrt(m / (k * sigma * max(width, 1e-6)))
     tc_req = h_req / (DEPTH_EFF * max(w.chord_root_m, 1e-6))
     return SparCheck(m, h_req, tc_req, w.tc, w.tc >= tc_req)
+
+
+# ---------------------------------------------------------------- internal-volume floor
+# Battery-in-wing volume floor (labelled conventions on published geometry):
+# * cell (published): Panasonic NCR18650B, max 48.5 g, max D 18.5 mm x H 65.3 mm (Panasonic datasheet
+#   ver. 13.11 R1); each cell occupies its bounding box D^2 H (square packing, convention);
+# * battery mass = BATTERY_MASS_FRAC x MASS_KG (convention: 30 % of a 5 kg electric UAS);
+# * bay (convention): between 0.15 c and 0.60 c (behind the front spar, ahead of the rear spar), over the
+#   inboard 80 % of each semi-span, height = DEPTH_EFF x the smaller NACA 4-digit thickness at the bay ends
+#   (NACA thickness equation, Abbott & von Doenhoff 1959 eq. 6.2); a station counts only where that height
+#   is at least one cell diameter (cells must physically fit).
+CELL = {"name": "Panasonic NCR18650B", "mass_kg": 0.0485, "d_m": 0.0185, "h_m": 0.0653}
+BATTERY_MASS_FRAC = 0.30  # convention
+BAY_X = (0.15, 0.60)  # convention, x/c
+BAY_SPAN_FRAC = 0.80  # convention, inboard fraction of each semi-span
+
+
+def naca4_thickness_ratio(x: float) -> float:
+    """Local thickness / max thickness of the NACA 4-digit thickness form at x/c (open TE)."""
+    # y_t / t = 5 (0.2969 sqrt(x) - 0.1260 x - 0.3516 x^2 + 0.2843 x^3 - 0.1015 x^4); full thickness = 2 y_t
+    return 10.0 * (0.2969 * math.sqrt(x) - 0.1260 * x - 0.3516 * x**2 + 0.2843 * x**3 - 0.1015 * x**4)
+
+
+_BAY_HEIGHT_RATIO = min(naca4_thickness_ratio(BAY_X[0]), naca4_thickness_ratio(BAY_X[1]))
+
+
+@dataclass(frozen=True)
+class VolumeCheck:
+    volume_required_m3: float
+    volume_available_m3: float
+    n_cells: int
+    tc_required: float
+    tc: float
+    feasible: bool
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"volume_required_m3": self.volume_required_m3, "volume_available_m3": self.volume_available_m3,
+                "n_cells": self.n_cells, "tc_required": self.tc_required, "tc": self.tc, "feasible": self.feasible,
+                "basis": f"{CELL['name']} datasheet cell, battery {BATTERY_MASS_FRAC:.0%} of {MASS_KG} kg (convention), "
+                         f"bay {BAY_X[0]}-{BAY_X[1]} c over inboard {BAY_SPAN_FRAC:.0%} span (convention), NACA 4-digit thickness"}
+
+
+def battery_volume_required(mass_kg: float = MASS_KG) -> tuple[int, float]:
+    n = math.ceil(BATTERY_MASS_FRAC * mass_kg / CELL["mass_kg"] - 1e-9)
+    return n, n * CELL["d_m"] ** 2 * CELL["h_m"]
+
+
+def bay_volume(w: WingState, tc: float | None = None, n: int = 200) -> float:
+    """Usable bay volume of both semi-spans [m^3] (stations shallower than one cell diameter excluded)."""
+    t = w.tc if tc is None else tc
+    half = BAY_SPAN_FRAC * w.span_m / 2.0
+    if half <= 0:
+        return 0.0
+    ys = (np.arange(n) + 0.5) * half / n
+    c = w.chord_root_m * (1.0 - (1.0 - w.taper) * ys / (w.span_m / 2.0))
+    h = DEPTH_EFF * _BAY_HEIGHT_RATIO * t * c
+    a = np.where(h >= CELL["d_m"], (BAY_X[1] - BAY_X[0]) * c * h, 0.0)
+    return float(2.0 * a.sum() * half / n)
+
+
+def volume_check(w: WingState, mass_kg: float = MASS_KG) -> VolumeCheck:
+    ncell, v_req = battery_volume_required(mass_kg)
+    v_av = bay_volume(w)
+    lo, hi = 0.0, 1.0
+    if bay_volume(w, hi) < v_req:
+        tc_req = math.inf
+    else:
+        for _ in range(40):  # bay volume is monotone in t/c
+            mid = 0.5 * (lo + hi)
+            lo, hi = (mid, hi) if bay_volume(w, mid) < v_req else (lo, mid)
+        tc_req = hi
+    return VolumeCheck(v_req, v_av, ncell, tc_req, w.tc, v_av >= v_req)

@@ -56,5 +56,14 @@ def test_evidence_records_applicability_claim():
                           action=None, monitor_allowed=True, monitor_reasons=[])
     app = pack["applicability"]
     assert app["advisory_only"] is True and app["inside_validated_envelope"] is False
-    if pack["acceptance"]["passed"]:
-        assert any(c["id"] == "outside_validated_envelope" for c in pack["claims"])
+    # That small wing now also fails the battery-volume L0 floor (no claims are issued for
+    # infeasible designs), so check the advisory claim on an L0-feasible wing outside the
+    # measured camber range instead.
+    w2 = WingState(span_m=1.2, chord_root_m=0.2, tc=0.18, camber=0.06)
+    l0 = evaluate_l0(w2)
+    assert l0.feasible
+    pack2 = build_evidence(wing=w2, l0=l0, aero=estimate_aero(w2, prefer_neuralfoil=True), seed=0, step=1,
+                           episode_id="t", reward=0.0, action=None, monitor_allowed=True, monitor_reasons=[])
+    assert pack2["applicability"]["inside_validated_envelope"] is False
+    if pack2["acceptance"]["passed"]:
+        assert any(c["id"] == "outside_validated_envelope" for c in pack2["claims"])

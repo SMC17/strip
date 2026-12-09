@@ -268,7 +268,7 @@ pub fn main(init: std.process.Init) !u8 {
     try strip.serialization.signing.verifyDigestHex(signature, &bundle_digest_hex);
 
     var buffer: [12288]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.writeAll(manifest_json);

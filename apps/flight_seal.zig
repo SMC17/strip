@@ -135,7 +135,7 @@ pub fn main(init: std.process.Init) !u8 {
     try std.Io.Dir.cwd().writeFile(init.io, .{ .sub_path = att_path, .data = attestation });
 
     var buffer: [2048]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.print(

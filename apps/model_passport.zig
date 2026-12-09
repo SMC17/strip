@@ -49,7 +49,7 @@ pub fn main(init: std.process.Init) !u8 {
     defer allocator.free(json);
 
     var buffer: [4096]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.writeAll(json);

@@ -108,7 +108,7 @@ pub fn main(init: std.process.Init) !u8 {
     if (!openvsp_pin_present) failed = true;
 
     var buffer: [4096]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.print(

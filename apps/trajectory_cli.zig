@@ -74,7 +74,7 @@ pub fn main(init: std.process.Init) !u8 {
         var folded = strip.trajectory.jsonl.foldJsonl(allocator, bytes) catch |err| {
             if (expect_fail and err == error.ClaimUnsupported) {
                 var buffer: [512]u8 = undefined;
-                var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+                var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
                 const writer = &file_writer.interface;
                 defer writer.flush() catch {};
                 try writer.print(
@@ -92,7 +92,7 @@ pub fn main(init: std.process.Init) !u8 {
     if (std.mem.eql(u8, sub, "frontier")) {
         const report = try strip.trajectory.frontier.run(allocator, init.io);
         var buffer: [1536]u8 = undefined;
-        var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+        var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
         const writer = &file_writer.interface;
         defer writer.flush() catch {};
         try writer.print(
@@ -139,7 +139,7 @@ pub fn main(init: std.process.Init) !u8 {
         try std.Io.Dir.cwd().writeFile(init.io, .{ .sub_path = rec_path, .data = json });
 
         var buffer: [768]u8 = undefined;
-        var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+        var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
         const writer = &file_writer.interface;
         defer writer.flush() catch {};
         try writer.writeAll(json);
@@ -168,7 +168,7 @@ pub fn main(init: std.process.Init) !u8 {
         const out_path = try std.fmt.bufPrint(&path_buf, "{s}/{s}", .{ out_dir, out_name });
         try std.Io.Dir.cwd().writeFile(init.io, .{ .sub_path = out_path, .data = result.jsonl_owned });
         var buffer: [768]u8 = undefined;
-        var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+        var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
         const writer = &file_writer.interface;
         defer writer.flush() catch {};
         try writer.print(
@@ -202,7 +202,7 @@ pub fn main(init: std.process.Init) !u8 {
             const json = try strip.trajectory.router_live.formatLiveJson(allocator, got.report);
             defer allocator.free(json);
             var buffer: [4096]u8 = undefined;
-            var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+            var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
             const writer = &file_writer.interface;
             defer writer.flush() catch {};
             try writer.writeAll(json);
@@ -213,7 +213,7 @@ pub fn main(init: std.process.Init) !u8 {
         const json = try strip.trajectory.router_live.formatLiveJson(allocator, report);
         defer allocator.free(json);
         var buffer: [2048]u8 = undefined;
-        var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+        var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
         const writer = &file_writer.interface;
         defer writer.flush() catch {};
         try writer.writeAll(json);
@@ -247,7 +247,7 @@ pub fn main(init: std.process.Init) !u8 {
             else => 1,
         };
         var buffer: [1024]u8 = undefined;
-        var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+        var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
         const writer = &file_writer.interface;
         defer writer.flush() catch {};
         try writer.print(
@@ -277,7 +277,7 @@ fn emitAudit(
 ) !u8 {
     const ok = if (expect_fail) !report.passed else report.passed;
     var buffer: [1024]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.print(

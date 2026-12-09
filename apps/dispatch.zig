@@ -40,7 +40,7 @@ fn parseGap(s: []const u8) ?strip.validation.dispatch_decision.GapCategory {
 
 fn writeOut(init: std.process.Init, json: []const u8) !void {
     var buffer: [16384]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.writeAll(json);

@@ -5,7 +5,7 @@ const strip = @import("strip");
 
 fn printReport(init: std.process.Init, result: anytype) !void {
     var buffer: [4096]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.print(

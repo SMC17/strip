@@ -124,7 +124,7 @@ pub fn main(init: std.process.Init) !u8 {
 
 fn writeOut(init: std.process.Init, json: []const u8) !void {
     var buffer: [8192]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.writeAll(json);

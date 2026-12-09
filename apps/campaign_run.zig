@@ -206,7 +206,7 @@ pub fn main(init: std.process.Init) !u8 {
     try writeBundleArtifact(init.io, "manifest.json", manifest_json);
 
     var buffer: [8192]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.writeAll(manifest_json);

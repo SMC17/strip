@@ -15,7 +15,7 @@ pub fn main(init: std.process.Init) !u8 {
     defer init.gpa.free(case_id);
 
     var buffer: [4096]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try strip.replay.formatReplayBaselineJson(case_id, target, fields, writer);

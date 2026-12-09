@@ -28,7 +28,7 @@ pub fn main(init: std.process.Init) !u8 {
         const px4 = strip.interop.mavlink_sitl.probePx4Binary(init.io, allocator);
         const udp = try strip.interop.mavlink_sitl.runUdpEcho(init.io, allocator);
         var buffer: [1536]u8 = undefined;
-        var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+        var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
         const writer = &file_writer.interface;
         defer writer.flush() catch {};
         try writer.print(
@@ -72,7 +72,7 @@ pub fn main(init: std.process.Init) !u8 {
 
 fn emitUdp(init: std.process.Init, udp: strip.interop.mavlink_sitl.UdpResult) !u8 {
     var buffer: [1024]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.print(

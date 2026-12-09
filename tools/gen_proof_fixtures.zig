@@ -33,7 +33,7 @@ pub fn main(init: std.process.Init) !u8 {
     const mesh_count = mesh.triangleCount();
 
     var buffer: [8192]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.print("replay_fields=", .{});

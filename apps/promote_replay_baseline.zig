@@ -74,7 +74,7 @@ pub fn main(init: std.process.Init) !u8 {
     if (!replaced) return 2;
 
     var out_buffer: [8192]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &out_buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &out_buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.writeAll("{\"schema\":\"strip.replay-manifest.v1\",\"id\":\"");

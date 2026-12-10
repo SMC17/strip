@@ -27,7 +27,7 @@ fn atmosphere(init: std.process.Init) !u8 {
     if (parsed.value.query != .atmosphere) return 2;
     const state = try strip.weather.atmosphere.evaluate(parsed.value.geopotential_altitude_m);
     var out_buffer: [512]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &out_buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &out_buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.print(
@@ -42,7 +42,7 @@ fn fixedWing(init: std.process.Init) !u8 {
     if (parsed.value.query != .fixed_wing_integrate) return 2;
     _ = parsed.value;
     var out_buffer: [1024]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &out_buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &out_buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.print(

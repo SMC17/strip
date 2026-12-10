@@ -12,7 +12,7 @@ pub fn main(init: std.process.Init) !u8 {
     defer allocator.free(mesh.triangles);
     const digest = mesh.digest();
     var buffer: [256]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     const writer = &file_writer.interface;
     defer writer.flush() catch {};
     try writer.print("sha256:{s}\ntriangles={d}\narea={d:.12}\n", .{

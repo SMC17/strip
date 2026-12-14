@@ -11,9 +11,11 @@
 pub const vehicle = @import("vehicle.zig");
 pub const propulsion = @import("propulsion.zig");
 pub const ascent = @import("ascent.zig");
+pub const telemetry = @import("telemetry.zig");
 
 test {
     _ = vehicle;
     _ = propulsion;
     _ = ascent;
+    _ = telemetry;
 }

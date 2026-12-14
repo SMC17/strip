@@ -58,13 +58,21 @@ Honest limits:
   (closed-form constant-thrust solution, mdot bookkeeping identity,
   bitwise-run determinism)
 
-## Layer 3 — telemetry (planned)
+## Layer 3 — telemetry (`src/launch/telemetry.zig`) — landed (local)
 
-Structured `TelemetrySample` stream (t, state, mass, thrust, drag, q, dynamic
-pressure events) through `strip.flight_test.telemetry`, with the SyncState
-freshness metadata from `strip.experimental.twin` so a twin instance can be
-compared against an observation feed. Reception/ingest of public launch
-telemetry (e.g. webcast-derived timelines) as the first real referent.
+Bounded truth `Frame` stream (t, altitude, velocity, mass, thrust, drag, q,
+atmosphere model in effect) sampled from the ascent run via a typed
+`Recorder`: a full buffer stops the run with `TelemetryBufferFull` rather
+than dropping samples, and non-finite frames are refused rather than
+recorded as zero. Stream fingerprint for replay pinning. `syncState()`
+bridges frames to the freshness metadata in `strip.experimental.twin` so
+future observation comparisons gate on `isFresh` before trusting a
+residual. Frames are simulated truth: no uncertainty claim, and export to
+`strip.flight_test.telemetry` channels happens only when a real observation
+feed exists to compare against.
+
+Next: ingest of public launch telemetry (e.g. webcast-derived timelines) as
+the first real referent, then channel export with caller-stated uncertainty.
 
 ## Layer 4 — test harness (planned)
 
@@ -75,9 +83,9 @@ telemetry (e.g. webcast-derived timelines) as the first real referent.
 
 ## Verification
 
-`zig build test` (Debug and ReleaseSafe): 283 passed, 3 skipped
+`zig build test` (Debug and ReleaseSafe): 289 passed, 3 skipped
 (jsbsim-dependent), 0 failed on the landing commit of this module, including
-13 new launch-twin tests.
+19 new launch-twin tests (Layer 0-3).
 
 ## What is not claimed
 

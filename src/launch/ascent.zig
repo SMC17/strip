@@ -24,6 +24,7 @@ const weather = @import("../weather/root.zig");
 const evidence = @import("../evidence.zig");
 const vehicle = @import("vehicle.zig");
 const propulsion = @import("propulsion.zig");
+const telemetry = @import("telemetry.zig");
 
 pub const manifest = evidence.ModelManifest{
     .id = "strip.launch.vertical-ascent",
@@ -53,6 +54,7 @@ pub const Error = error{
     MissingSeaLevelRating,
     MissingSpecificImpulse,
     ThrottleOutOfRange,
+    TelemetryBufferFull,
     NonFiniteInput,
     NonFiniteState,
     InvalidOrientation,
@@ -204,6 +206,17 @@ fn fingerprintState(state: rigid_body.State, mass_kg: f64, steps: u64) u64 {
 }
 
 pub fn run(config: Config) Error!Result {
+    return runInternal(config, null);
+}
+
+/// Run with a telemetry recorder attached; one truth frame per
+/// `recorder.every_steps` steps. A full recorder buffer stops the run with
+/// `error.TelemetryBufferFull` rather than dropping samples.
+pub fn runRecorded(config: Config, recorder: *telemetry.Recorder) Error!Result {
+    return runInternal(config, recorder);
+}
+
+fn runInternal(config: Config, recorder: ?*telemetry.Recorder) Error!Result {
     try config.validate();
     const engine = try config.effectiveEngine();
 
@@ -305,6 +318,29 @@ pub fn run(config: Config) Error!Result {
 
         const speed_squared = state.velocity_world_mps.normSquared();
         const q_pa = 0.5 * atmosphere.rho * speed_squared;
+
+        if (recorder) |rec| {
+            if (steps % rec.every_steps == 0) {
+                const post = densityPressureAt(&ctx, state.position_world_m.z);
+                const drag_n = 0.5 * post.rho * speed_squared *
+                    config.drag_coefficient * config.reference_area_m2;
+                try rec.record(.{
+                    .time_s = time_s,
+                    .altitude_m = state.position_world_m.z,
+                    .velocity_mps = @sqrt(speed_squared),
+                    .mass_kg = mass_kg,
+                    .thrust_n = ctx.thrust_n,
+                    .drag_n = drag_n,
+                    .dynamic_pressure_pa = 0.5 * post.rho * speed_squared,
+                    .atmosphere = if (state.position_world_m.z >
+                        weather.atmosphere.max_geometric_altitude_m)
+                        .exosphere_approximation
+                    else
+                        .us76_layered,
+                });
+            }
+        }
+
         if (q_pa > max_q_pa) {
             max_q_pa = q_pa;
             max_q_event = .{
@@ -447,4 +483,38 @@ test "falcon9 first stage flies only with a mission-supplied vacuum rating" {
     const result = try run(config);
     try std.testing.expect(result.final_altitude_m > 0.0);
     try std.testing.expect(result.max_q != null);
+}
+
+test "recorded telemetry matches the unrecorded run and is replay-pinned" {
+    var config = analyticConfig();
+    config.isp_vac_s = 300.0;
+    var buffer: [64]telemetry.Frame = undefined;
+    var recorder = try telemetry.Recorder.init(&buffer, 10);
+    const recorded = try runRecorded(config, &recorder);
+    const plain = try run(config);
+    // Same trajectory with and without the recorder attached.
+    try std.testing.expectEqual(plain.fingerprint, recorded.fingerprint);
+    try std.testing.expectEqual(@as(usize, 50), recorder.frames().len);
+    const last = recorder.frames()[recorder.frames().len - 1];
+    try std.testing.expectEqual(recorded.final_altitude_m, last.altitude_m);
+    try std.testing.expectEqual(recorded.final_mass_kg, last.mass_kg);
+    for (recorder.frames()) |frame| {
+        try std.testing.expect(frame.isFinite());
+        try std.testing.expect(frame.mass_kg > 0.0);
+    }
+    // Stream fingerprint is deterministic across identical recorded runs.
+    var buffer2: [64]telemetry.Frame = undefined;
+    var recorder2 = try telemetry.Recorder.init(&buffer2, 10);
+    _ = try runRecorded(config, &recorder2);
+    try std.testing.expectEqual(
+        telemetry.fingerprint(recorder.frames()),
+        telemetry.fingerprint(recorder2.frames()),
+    );
+}
+
+test "a full telemetry buffer stops the run with a typed error" {
+    const config = analyticConfig();
+    var buffer: [2]telemetry.Frame = undefined;
+    var recorder = try telemetry.Recorder.init(&buffer, 1);
+    try std.testing.expectError(error.TelemetryBufferFull, runRecorded(config, &recorder));
 }

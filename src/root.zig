@@ -60,6 +60,7 @@ pub const experimental = struct {
     pub const multifidelity = @import("multifidelity/root.zig");
     pub const runtime_assurance = @import("runtime_assurance/root.zig");
     pub const twin = @import("twin/root.zig");
+    pub const launch = @import("launch/root.zig");
     pub const public_defense = @import("public_defense/root.zig");
 };
 
@@ -109,6 +110,19 @@ test {
     _ = tools;
     _ = trajectory;
     _ = experimental;
+    // Namespace containers do not pull nested decl tests into the build;
+    // reference experimental modules explicitly.
+    _ = experimental.agent;
+    _ = experimental.aeroir;
+    _ = experimental.state_graph;
+    _ = experimental.worldforge;
+    _ = experimental.design_evolve;
+    _ = experimental.rare_event;
+    _ = experimental.multifidelity;
+    _ = experimental.runtime_assurance;
+    _ = experimental.twin;
+    _ = experimental.launch;
+    _ = experimental.public_defense;
     _ = adapters;
     _ = platform;
 }
